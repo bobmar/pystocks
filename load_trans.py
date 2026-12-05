@@ -10,6 +10,7 @@ fin_repo = fr.FinancialRatio()
 tran_file = open(file_dir + '/' + file_name)
 tran_json = json.load(tran_file)
 
+
 def transform_tran(tran):
     tran_record = {}
     d = datetime.strptime(tran["Date"][0:10], "%m/%d/%Y").date()
@@ -17,6 +18,8 @@ def transform_tran(tran):
     tran_record["tranMonth"] = tran["Date"][-4:] + tran["Date"][:2]
     tran_record["action"] = tran["Action"]
     tran_record["ticker"] = tran["Symbol"]
+    if tran["Action"] == "Sell to Open":
+        tran_record["tickerSymbol"] = tran["Symbol"].split(" ")[0]
     if tran["Amount"] != "":
         tran_record["amount"] = float(tran["Amount"].replace("$", "").replace(",", ""))
     return tran_record
